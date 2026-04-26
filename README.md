@@ -39,7 +39,7 @@ All output is **@2x PNG** with Chinese serif (Noto Serif SC) + sans (Inter / Not
 
 ```bash
 # Clone into Claude Code skills dir
-git clone https://github.com/leezea888-ops/kkkk.git ~/.claude/skills/leezea
+git clone https://github.com/leezea888-ops/leezea.git ~/.claude/skills/leezea
 
 # Install dependencies
 pip install playwright
