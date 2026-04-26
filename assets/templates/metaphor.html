@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>隐喻图</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body {
+    width: 1200px;
+    height: 900px;
+  }
+  .canvas {
+    width: 1200px;
+    height: 900px;
+    padding: 70px 80px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header {
+    margin-top: 18px;
+    margin-bottom: 50px;
+  }
+  .title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 44px;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    color: var(--ink);
+    opacity: 0.7;
+    margin-top: 10px;
+  }
+  .stage-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 30px;
+    border: 1px solid var(--rule);
+    background: var(--paper-tint);
+    min-height: 320px;
+    justify-content: center;
+  }
+  .stage.to {
+    border-color: var(--accent);
+    border-width: 2px;
+    background: var(--paper);
+  }
+  .stage-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--meta);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .stage.to .stage-tag {
+    color: var(--accent);
+  }
+  .stage-label {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 56px;
+    color: var(--ink);
+    letter-spacing: -1px;
+    margin-bottom: 22px;
+    line-height: 1.1;
+  }
+  .stage.to .stage-label {
+    color: var(--accent);
+  }
+  .stage-desc {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+    opacity: 0.78;
+    max-width: 320px;
+  }
+  .arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .arrow-line {
+    font-family: var(--font-mono);
+    font-size: 64px;
+    color: var(--accent);
+    line-height: 1;
+    font-weight: 300;
+  }
+  .arrow-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    text-align: center;
+    max-width: 100px;
+    line-height: 1.4;
+  }
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+  .figure-no {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body class="fixed-canvas">
+  <div class="canvas">
+    <div class="top-row">
+      <span class="badge">{{SERIES}}</span>
+      <span class="meta">{{ISSUE}}</span>
+    </div>
+    <div class="header">
+      <div class="title">{{TITLE}}</div>
+      <div class="subtitle">{{SUBTITLE}}</div>
+    </div>
+    <div class="stage-row">
+      <div class="stage from">
+        <div class="stage-tag">FROM · 旧</div>
+        <div class="stage-label">{{FROM_LABEL}}</div>
+        <div class="stage-desc">{{FROM_DESC}}</div>
+      </div>
+      <div class="arrow">
+        <div class="arrow-line">→</div>
+        <div class="arrow-label">{{TRANSFORM}}</div>
+      </div>
+      <div class="stage to">
+        <div class="stage-tag">TO · 新</div>
+        <div class="stage-label">{{TO_LABEL}}</div>
+        <div class="stage-desc">{{TO_DESC}}</div>
+      </div>
+    </div>
+    <div class="bottom-row">
+      <span class="figure-no">FIG · {{FIGURE_NO}}</span>
+      <span class="signature">{{AUTHOR}}</span>
+    </div>
+  </div>
+</body>
+</html>

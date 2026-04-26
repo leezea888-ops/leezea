@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body {
+    width: 1080px;
+    height: 1080px;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    padding: 80px 80px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .title-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .title {
+    font-size: 76px;
+    line-height: 1.18;
+    max-width: 920px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .subtitle {
+    font-size: 26px;
+    margin-top: 32px;
+    max-width: 880px;
+    line-height: 1.55;
+    color: var(--ink);
+    opacity: 0.72;
+  }
+  .double-rule.thick {
+    margin: 40px 0;
+  }
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .meta-large {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+  }
+  .author {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    color: var(--meta);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body class="fixed-canvas">
+  <div class="canvas">
+    <div class="top-row">
+      <span class="badge" style="font-size: 16px;">{{SERIES}}</span>
+      <span class="meta-large">{{ISSUE}}</span>
+    </div>
+    <div class="title-block">
+      <span class="double-rule thick"></span>
+      <h1 class="h-serif title">{{TITLE}}</h1>
+      <p class="subtitle">{{SUBTITLE}}</p>
+      <span class="double-rule thick"></span>
+    </div>
+    <div class="bottom-row">
+      <span class="signature">{{DATE}}</span>
+      <span class="author">{{AUTHOR}}</span>
+    </div>
+  </div>
+</body>
+</html>

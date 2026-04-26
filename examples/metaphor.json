@@ -1,0 +1,17 @@
+{
+  "title": "认知的进化",
+  "subtitle": "用 AI 之后，「认知」从黑箱变成乐高盒子",
+  "from": {
+    "label": "黑箱",
+    "desc": "需求解读 / 经验 / 专业判断揉杂在一起，直接给答案"
+  },
+  "to": {
+    "label": "乐高盒子",
+    "desc": "判断、定义、态度、要求、标准——每一块都是可拆零件"
+  },
+  "transform": "用 AI 之后",
+  "figure_no": "03",
+  "series": "Magazine Series",
+  "issue": "VOL.01",
+  "author": "AUTHOR NAME"
+}

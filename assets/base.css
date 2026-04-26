@@ -1,0 +1,172 @@
+/* ============================================================
+   wechat-illustrator · base.css
+   品牌视觉 brand-v1（定稿 2026-04-21，可迭代）
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+
+:root {
+  /* 核心 4 色 */
+  --paper: #F6F1E3;
+  --ink: #1D1D1F;
+  --accent: #2C3E50;
+  --rule: #D9D4C8;
+
+  /* 辅助色 */
+  --paper-tint: #EDEAE0;
+  --meta: #7A8C80;
+
+  /* 字体栈（衬线 / 非衬线 / 等宽） */
+  --font-serif: 'Noto Serif SC', 'Playfair Display', 'Songti SC', 'STSong', serif;
+  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', 'Menlo', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  letter-spacing: 0.5px;
+}
+
+body.fixed-canvas {
+  /* 固定画布：每个模板设置自己的 width/height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.canvas {
+  position: relative;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* ============================================================
+   通用元素：双细线、引用、分章点、序号
+   ============================================================ */
+
+.double-rule {
+  display: block;
+  height: 4px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin: 16px 0;
+}
+
+.dot-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--rule);
+  font-family: var(--font-mono);
+}
+
+.dot-rule::before,
+.dot-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.dot-rule::before { content: ''; }
+
+/* 元数据行（系列 · 期号 · 日期） */
+.meta {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 1.2px;
+  color: var(--accent);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.meta .sep {
+  color: var(--rule);
+}
+
+/* 衬线大标题 */
+.h-serif {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+}
+
+.h-sans {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+/* 副标 / lead */
+.lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--ink);
+  opacity: 0.78;
+  line-height: 1.6;
+}
+
+/* 引用块（卡片化） */
+.quote-block {
+  background: var(--paper-tint);
+  border-left: 3px solid var(--accent);
+  padding: 28px 32px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.7;
+  position: relative;
+}
+
+/* 圆圈序号 */
+.numeral {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* 角标 / 系列徽章 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.badge::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* 底部签名（作者 / 公众号名） */
+.signature {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--meta);
+  letter-spacing: 1.5px;
+}

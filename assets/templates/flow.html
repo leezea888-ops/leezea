@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>流程图</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body {
+    width: 1600px;
+    height: 900px;
+  }
+  .canvas {
+    width: 1600px;
+    height: 900px;
+    padding: 80px 90px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header {
+    margin-top: 24px;
+    margin-bottom: 60px;
+  }
+  .title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 48px;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    color: var(--ink);
+    opacity: 0.7;
+    margin-top: 10px;
+  }
+  .flow-row {
+    display: grid;
+    grid-template-columns: repeat({{N_STEPS}}, 1fr);
+    align-items: stretch;
+    position: relative;
+  }
+  .step {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+  }
+  .step-num {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 88px;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+  .step-label {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+  .step-desc {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    opacity: 0.78;
+  }
+  /* 箭头放在每个 step 的右上角，最后一个不显示 */
+  .step::after {
+    content: '→';
+    position: absolute;
+    top: 30px;
+    right: -10px;
+    font-family: var(--font-mono);
+    font-size: 36px;
+    color: var(--rule);
+    font-weight: 300;
+  }
+  .step:last-child::after {
+    display: none;
+  }
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+  .figure-no {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body class="fixed-canvas">
+  <div class="canvas">
+    <div class="top-row">
+      <span class="badge">{{SERIES}}</span>
+      <span class="meta">{{ISSUE}}</span>
+    </div>
+    <div class="header">
+      <div class="title">{{TITLE}}</div>
+      <div class="subtitle">{{SUBTITLE}}</div>
+    </div>
+    <div class="flow-row">
+      {{STEPS_HTML}}
+    </div>
+    <div class="bottom-row">
+      <span class="figure-no">FIG · {{FIGURE_NO}}</span>
+      <span class="signature">{{AUTHOR}}</span>
+    </div>
+  </div>
+</body>
+</html>

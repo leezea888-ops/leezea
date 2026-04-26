@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>章节分隔</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body {
+    width: 1200px;
+    height: 400px;
+  }
+  .canvas {
+    width: 1200px;
+    height: 400px;
+    padding: 60px 100px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 56px;
+  }
+  .numeral {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 168px;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: 0;
+  }
+  .center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    border-left: 1px solid var(--rule);
+    padding-left: 56px;
+  }
+  .chapter-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--meta);
+    text-transform: uppercase;
+  }
+  .chapter-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 1.2;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    max-width: 720px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .chapter-sub {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--ink);
+    opacity: 0.65;
+    line-height: 1.5;
+    max-width: 660px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .center-dot {
+    font-family: var(--font-mono);
+    color: var(--rule);
+    font-size: 24px;
+  }
+  .right-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .series-vertical {
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--meta);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body class="fixed-canvas">
+  <div class="canvas">
+    <div class="numeral">{{NUMERAL}}</div>
+    <div class="center">
+      <span class="chapter-label">CHAPTER {{CHAPTER_NUM}}</span>
+      <h2 class="chapter-title">{{CHAPTER_TITLE}}</h2>
+      <p class="chapter-sub">{{CHAPTER_SUB}}</p>
+    </div>
+    <div class="right-decoration">
+      <span class="series-vertical">{{SERIES}}</span>
+    </div>
+  </div>
+</body>
+</html>

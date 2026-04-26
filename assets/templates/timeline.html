@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>时间线</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body {
+    width: 1600px;
+    height: 800px;
+  }
+  .canvas {
+    width: 1600px;
+    height: 800px;
+    padding: 70px 90px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header {
+    margin-top: 18px;
+    margin-bottom: 50px;
+  }
+  .title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 44px;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    color: var(--ink);
+    opacity: 0.7;
+    margin-top: 10px;
+  }
+  .timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat({{N_EVENTS}}, 1fr);
+    align-items: start;
+    padding-top: 28px;
+  }
+  /* 横线 */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rule);
+  }
+  .event {
+    position: relative;
+    padding: 0 16px;
+    text-align: left;
+  }
+  .event::before {
+    content: '';
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+  }
+  .event[data-major="true"]::before {
+    background: var(--accent);
+  }
+  .event-date {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-top: 18px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .event-label {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.3;
+    color: var(--ink);
+    letter-spacing: -0.2px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .event-note {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    opacity: 0.72;
+    text-align: center;
+  }
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+  .figure-no {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body class="fixed-canvas">
+  <div class="canvas">
+    <div class="top-row">
+      <span class="badge">{{SERIES}}</span>
+      <span class="meta">{{ISSUE}}</span>
+    </div>
+    <div class="header">
+      <div class="title">{{TITLE}}</div>
+      <div class="subtitle">{{SUBTITLE}}</div>
+    </div>
+    <div class="timeline">
+      {{EVENTS_HTML}}
+    </div>
+    <div class="bottom-row">
+      <span class="figure-no">FIG · {{FIGURE_NO}}</span>
+      <span class="signature">{{AUTHOR}}</span>
+    </div>
+  </div>
+</body>
+</html>

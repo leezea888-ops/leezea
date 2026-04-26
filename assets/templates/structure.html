@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>结构图</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body {
+    width: 1200px;
+    height: 1200px;
+  }
+  .canvas {
+    width: 1200px;
+    height: 1200px;
+    padding: 70px 80px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header {
+    margin-top: 18px;
+    margin-bottom: 40px;
+  }
+  .title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 44px;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    color: var(--ink);
+    opacity: 0.7;
+    margin-top: 10px;
+  }
+  .diagram {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  /* SVG 占满 diagram 容器 */
+  svg.lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .center-node {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 240px;
+    height: 240px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+  }
+  .center-text {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+  }
+  .satellite {
+    position: absolute;
+    width: 240px;
+    z-index: 1;
+    text-align: center;
+  }
+  .satellite-label {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .satellite-desc {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    opacity: 0.78;
+  }
+  .satellite-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  /* 三元结构定位 */
+  .satellite[data-pos="top"]    { top: 6%; left: 50%; transform: translateX(-50%); }
+  .satellite[data-pos="bottom-left"]  { bottom: 14%; left: 5%; }
+  .satellite[data-pos="bottom-right"] { bottom: 14%; right: 5%; }
+  /* 四元结构定位（如果有 4 个 nodes 用） */
+  .satellite[data-pos="top-left"]    { top: 6%; left: 5%; }
+  .satellite[data-pos="top-right"]   { top: 6%; right: 5%; }
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .figure-no {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body class="fixed-canvas">
+  <div class="canvas">
+    <div class="top-row">
+      <span class="badge">{{SERIES}}</span>
+      <span class="meta">{{ISSUE}}</span>
+    </div>
+    <div class="header">
+      <div class="title">{{TITLE}}</div>
+      <div class="subtitle">{{SUBTITLE}}</div>
+    </div>
+    <div class="diagram">
+      <svg class="lines" viewBox="0 0 1040 880" preserveAspectRatio="none">
+        {{SVG_LINES}}
+      </svg>
+      <div class="center-node">
+        <div class="center-text">{{CENTER}}</div>
+      </div>
+      {{NODES_HTML}}
+    </div>
+    <div class="bottom-row">
+      <span class="figure-no">FIG · {{FIGURE_NO}}</span>
+      <span class="signature">{{AUTHOR}}</span>
+    </div>
+  </div>
+</body>
+</html>

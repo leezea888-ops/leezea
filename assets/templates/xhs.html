@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小红书钩子图</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body {
+    width: 1242px;
+    height: 1660px;
+  }
+  .canvas {
+    width: 1242px;
+    height: 1660px;
+    padding: 100px 90px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: 0;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .meta-large {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .double-rule.thick {
+    margin: 48px 0;
+  }
+  .hook-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hook {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 88px;
+    line-height: 1.22;
+    color: var(--ink);
+    letter-spacing: -1px;
+    max-width: 1080px;
+  }
+  .hook-emphasis {
+    color: var(--accent);
+  }
+  .subhook {
+    font-family: var(--font-sans);
+    font-size: 30px;
+    line-height: 1.55;
+    color: var(--ink);
+    opacity: 0.78;
+    margin-top: 56px;
+    max-width: 1000px;
+  }
+  .body-list {
+    margin-top: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 1040px;
+  }
+  .body-item {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    font-family: var(--font-sans);
+    font-size: 28px;
+    line-height: 1.5;
+    color: var(--ink);
+    opacity: 0.85;
+  }
+  .body-numeral {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    color: var(--accent);
+    flex: 0 0 auto;
+  }
+  .cta {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 28px 0;
+    text-align: center;
+    margin-top: 32px;
+  }
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 32px;
+  }
+  .author {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    color: var(--meta);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body class="fixed-canvas">
+  <div class="canvas">
+    <div class="top-row">
+      <span class="badge" style="font-size: 16px;">{{SERIES}}</span>
+      <span class="meta-large">{{ISSUE}}</span>
+    </div>
+    <div>
+      <span class="double-rule thick"></span>
+    </div>
+    <div class="hook-block">
+      <h1 class="hook">{{HOOK}}</h1>
+      <p class="subhook">{{SUBHOOK}}</p>
+      <div class="body-list">{{BODY_LIST}}</div>
+    </div>
+    <div class="cta">{{CTA}}</div>
+    <div class="bottom-row">
+      <span class="signature">{{DATE}}</span>
+      <span class="author">{{AUTHOR}}</span>
+    </div>
+  </div>
+</body>
+</html>

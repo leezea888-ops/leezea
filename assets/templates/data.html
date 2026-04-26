@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>判断卡片</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body {
+    width: 1200px;
+    height: 900px;
+  }
+  .canvas {
+    width: 1200px;
+    height: 900px;
+    padding: 90px 100px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .center-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .label::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+    vertical-align: middle;
+    margin-right: 12px;
+  }
+  .big {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 132px;
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: -2px;
+    max-width: 1000px;
+  }
+  .big-emphasis {
+    color: var(--accent);
+  }
+  .description {
+    font-family: var(--font-sans);
+    font-size: 24px;
+    line-height: 1.6;
+    color: var(--ink);
+    opacity: 0.78;
+    margin-top: 36px;
+    max-width: 920px;
+  }
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .source {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--meta);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body class="fixed-canvas">
+  <div class="canvas">
+    <div class="top-row">
+      <span class="badge">{{SERIES}}</span>
+      <span class="meta">{{ISSUE}}</span>
+    </div>
+    <div class="center-block">
+      <div class="label">{{LABEL}}</div>
+      <div class="big">{{BIG_TEXT}}</div>
+      <div class="description">{{DESCRIPTION}}</div>
+    </div>
+    <div class="bottom-row">
+      <span class="source">{{SOURCE}}</span>
+      <span class="signature">{{AUTHOR}}</span>
+    </div>
+  </div>
+</body>
+</html>

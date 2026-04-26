@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>四象限矩阵</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body {
+    width: 1200px;
+    height: 1200px;
+  }
+  .canvas {
+    width: 1200px;
+    height: 1200px;
+    padding: 70px 80px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header {
+    margin-top: 18px;
+    margin-bottom: 32px;
+  }
+  .title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 44px;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    color: var(--ink);
+    opacity: 0.7;
+    margin-top: 10px;
+  }
+  .matrix-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 60px 80px;
+  }
+  .matrix {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .quadrant {
+    border: 1px solid var(--rule);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+  }
+  .quadrant.tl { border-right: none; border-bottom: none; }
+  .quadrant.tr { border-bottom: none; }
+  .quadrant.bl { border-right: none; }
+  .quadrant.tr,
+  .quadrant.bl,
+  .quadrant.br {
+    background: var(--paper-tint);
+  }
+  /* 高亮目标象限（如 tr） */
+  .quadrant[data-highlight="true"] {
+    background: var(--paper);
+    border: 2px solid var(--accent);
+  }
+  .q-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--meta);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .q-name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .quadrant[data-highlight="true"] .q-name {
+    color: var(--accent);
+  }
+  .q-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .q-item {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    opacity: 0.85;
+    padding-left: 16px;
+    position: relative;
+  }
+  .q-item::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  /* 轴标签 */
+  .axis-x-label {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .axis-y-label {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    transform-origin: center;
+  }
+  .axis-end {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--meta);
+  }
+  .axis-x-left { left: 80px; bottom: 32px; }
+  .axis-x-right { right: 80px; bottom: 32px; }
+  .axis-y-top { left: 32px; top: 60px; }
+  .axis-y-bottom { left: 32px; bottom: 60px; }
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .figure-no {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body class="fixed-canvas">
+  <div class="canvas">
+    <div class="top-row">
+      <span class="badge">{{SERIES}}</span>
+      <span class="meta">{{ISSUE}}</span>
+    </div>
+    <div class="header">
+      <div class="title">{{TITLE}}</div>
+      <div class="subtitle">{{SUBTITLE}}</div>
+    </div>
+    <div class="matrix-wrap">
+      <span class="axis-end axis-y-top">{{Y_TOP}}</span>
+      <span class="axis-end axis-y-bottom">{{Y_BOTTOM}}</span>
+      <span class="axis-y-label">{{Y_LABEL}}</span>
+      <span class="axis-end axis-x-left">{{X_LEFT}}</span>
+      <span class="axis-end axis-x-right">{{X_RIGHT}}</span>
+      <span class="axis-x-label">{{X_LABEL}}</span>
+      <div class="matrix">
+        {{QUADRANTS_HTML}}
+      </div>
+    </div>
+    <div class="bottom-row">
+      <span class="figure-no">FIG · {{FIGURE_NO}}</span>
+      <span class="signature">{{AUTHOR}}</span>
+    </div>
+  </div>
+</body>
+</html>

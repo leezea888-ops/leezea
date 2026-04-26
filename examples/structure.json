@@ -1,0 +1,14 @@
+{
+  "title": "AI 时代「人」的核心竞争力",
+  "subtitle": "认知 / 算账 / 心态——不可替代的三角",
+  "center": "AI 时代的人",
+  "nodes": [
+    {"tag": "维度 · 1", "label": "认知", "desc": "拆解的颗粒度。知道该拆到哪一层停手——不过度切割、不过度聚合"},
+    {"tag": "维度 · 2", "label": "算账", "desc": "成本与反馈的计算。试错前先算账，不纠结对错只纠结成本"},
+    {"tag": "维度 · 3", "label": "心态", "desc": "卡住时回到需求原点的能力，不在表象里打转"}
+  ],
+  "figure_no": "04",
+  "series": "Magazine Series",
+  "issue": "VOL.01",
+  "author": "AUTHOR NAME"
+}

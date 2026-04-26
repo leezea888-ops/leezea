@@ -1,0 +1,14 @@
+{
+  "title": "「试」四步法",
+  "subtitle": "在混沌里没有地图。怎么摸？就是试。",
+  "steps": [
+    {"label": "拆解",      "desc": "把已验证成功的动作拆到最小单位"},
+    {"label": "借鉴或避开", "desc": "对的拿来用，错的绕开"},
+    {"label": "跨行业验证", "desc": "把一个行业过关的动作搬到新场景再试"},
+    {"label": "第一性原理", "desc": "卡住时回到「原始的需求到底是什么」"}
+  ],
+  "figure_no": "02",
+  "series": "Magazine Series",
+  "issue": "VOL.01",
+  "author": "AUTHOR NAME"
+}

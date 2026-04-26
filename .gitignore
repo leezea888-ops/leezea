@@ -1,0 +1,19 @@
+# Mac
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Render artifacts
+assets/templates/_tmp_*.html
+*.png
+!assets/**/*.png
+!docs/**/*.png
+
+# IDE
+.vscode/
+.idea/

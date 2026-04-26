@@ -1,0 +1,15 @@
+{
+  "title": "60 天起号：跟时间的一次交易",
+  "subtitle": "用今天的半年苦劳，换一年后的一个新身份",
+  "events": [
+    {"date": "DAY 0",  "label": "档案建立",     "note": "起号档案 v1"},
+    {"date": "DAY 7",  "label": "第一篇发布",   "note": "系列开篇", "major": true},
+    {"date": "DAY 30", "label": "阅读量打开日", "note": "首次复盘"},
+    {"date": "DAY 45", "label": "锁定奖励课程", "note": "「价格验证价值」"},
+    {"date": "DAY 60", "label": "里程碑验收",   "note": "18 篇 / 庆祝瞬间", "major": true}
+  ],
+  "figure_no": "06",
+  "series": "Magazine Series",
+  "issue": "VOL.01",
+  "author": "AUTHOR NAME"
+}

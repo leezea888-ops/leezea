@@ -1,0 +1,16 @@
+{
+  "title": "AI 时代的内容评估矩阵",
+  "subtitle": "「时间越久价值越高」——值得花时间的，永远在右上角",
+  "x_axis": {"label": "信息密度", "left": "浅", "right": "深"},
+  "y_axis": {"label": "时效性",   "top": "长期", "bottom": "短期"},
+  "quadrants": [
+    {"position": "tl", "label": "焦虑制造", "items": ["AI 大佬最新观点", "工具评测榜单", "明天就过期的「速通指南」"]},
+    {"position": "tr", "label": "时间复利", "items": ["第一性思考", "认知框架", "踩坑后的判断", "—— 写这种"], "highlight": true},
+    {"position": "bl", "label": "纯噪音",   "items": ["热点八卦", "标题党", "情绪 spam"]},
+    {"position": "br", "label": "短期信号", "items": ["新工具拆解", "行业事件分析"]}
+  ],
+  "figure_no": "05",
+  "series": "Magazine Series",
+  "issue": "VOL.01",
+  "author": "AUTHOR NAME"
+}

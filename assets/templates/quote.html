@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>金句卡片</title>
+<link rel="stylesheet" href="../base.css">
+<style>
+  body {
+    width: 1200px;
+    height: 900px;
+  }
+  .canvas {
+    width: 1200px;
+    height: 900px;
+    padding: 90px 100px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .quote-wrap {
+    display: flex;
+    align-items: center;
+    padding-left: 32px;
+    border-left: 4px solid var(--accent);
+  }
+  .quote-mark {
+    font-family: var(--font-serif);
+    font-size: 120px;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.35;
+    position: absolute;
+    left: 60px;
+    top: 130px;
+  }
+  .quote-text {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 56px;
+    line-height: 1.5;
+    color: var(--ink);
+    letter-spacing: 0;
+    max-width: 980px;
+  }
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .attribution {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    color: var(--meta);
+    line-height: 1.5;
+    max-width: 680px;
+  }
+  .attribution-title {
+    color: var(--ink);
+    opacity: 0.85;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body class="fixed-canvas">
+  <div class="canvas">
+    <div class="quote-mark">"</div>
+    <div class="top-row">
+      <span class="badge">{{SERIES}}</span>
+      <span class="meta">{{ISSUE}}</span>
+    </div>
+    <div class="quote-wrap">
+      <p class="quote-text">{{QUOTE_TEXT}}</p>
+    </div>
+    <div class="bottom-row">
+      <div class="attribution">
+        <div class="attribution-title">— {{ATTRIBUTION_TITLE}}</div>
+        <div>{{ATTRIBUTION_NOTE}}</div>
+      </div>
+      <span class="signature">{{AUTHOR}}</span>
+    </div>
+  </div>
+</body>
+</html>
